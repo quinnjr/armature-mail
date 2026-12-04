@@ -1,6 +1,6 @@
 [package]
 name = "armature-mail"
-version = "0.4.0"
+version = "0.5.0"
 edition = "2024"
 rust-version = "1.100"
 authors = ["Joseph Quinn <quinn.josephr@proton.me>"]
@@ -57,12 +57,8 @@ base64 = "0.23"
 # SDK default features are off to drop the legacy hyper-0.14 client and its
 # h2 0.3 (RUSTSEC-2026-0258); the hyper-1 `default-https-client` is kept.
 # AWS SES
-aws-sdk-sesv2 = { version = "1.133", default-features = false, features = ["sigv4a", "default-https-client", "rt-tokio"], optional = true }
-aws-config = { version = "1.12", optional = true }
-# Held below 1.7 so a fresh resolve (Cargo.lock is not committed) picks the
-# aws-sdk-*/aws-runtime releases that still build with aws-config 1.12's
-# aws-smithy-json 0.63. Drop this once aws-config moves to aws-smithy-json 0.64.
-aws-smithy-types = { version = ">=1.6.3, <1.7", optional = true }
+aws-sdk-sesv2 = { version = "1.150", default-features = false, features = ["sigv4a", "default-https-client", "rt-tokio"], optional = true }
+aws-config = { version = "1.13", optional = true }
 
 # Redis for email queue
 armature-redis = { version = "0.4", optional = true }
@@ -85,7 +81,7 @@ tera = ["dep:tera"]
 minijinja = ["dep:minijinja"]
 sendgrid = ["reqwest"]
 mailgun = ["reqwest"]
-ses = ["aws-smithy-types", "aws-sdk-sesv2", "aws-config"]
+ses = ["aws-sdk-sesv2", "aws-config"]
 queue = []
 redis = ["queue", "armature-redis", "dep:redis"]
 all-providers = ["sendgrid", "mailgun", "ses"]
