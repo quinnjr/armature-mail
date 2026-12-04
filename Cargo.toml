@@ -68,9 +68,6 @@ aws-smithy-types = { version = ">=1.6.3, <1.7", optional = true }
 armature-redis = { version = "0.3", optional = true }
 redis = { version = "1.7", features = ["tokio-comp"], optional = true }
 
-# Async channels
-chrono = { version = "0.4", optional = true }
-
 [dev-dependencies]
 cargo-husky = { version = "1.5", default-features = false, features = ["user-hooks"] }
 tokio = { version = "1.53", features = ["rt-multi-thread", "macros", "sync", "time", "net", "io-util", "fs", "test-util"] }
@@ -89,7 +86,7 @@ minijinja = ["dep:minijinja"]
 sendgrid = ["reqwest"]
 mailgun = ["reqwest"]
 ses = ["aws-smithy-types", "aws-sdk-sesv2", "aws-config"]
-queue = ["chrono"]
+queue = []
 redis = ["queue", "armature-redis", "dep:redis"]
 all-providers = ["sendgrid", "mailgun", "ses"]
 all-templates = ["handlebars", "tera", "minijinja"]
