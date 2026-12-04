@@ -1,8 +1,8 @@
 [package]
 name = "armature-mail"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2024"
-rust-version = "1.94.1"
+rust-version = "1.100"
 authors = ["Joseph Quinn <quinn.josephr@proton.me>"]
 license = "Apache-2.0"
 repository = "https://github.com/quinnjr/armature-mail"
@@ -65,11 +65,8 @@ aws-config = { version = "1.12", optional = true }
 aws-smithy-types = { version = ">=1.6.3, <1.7", optional = true }
 
 # Redis for email queue
-armature-redis = { version = "0.3", optional = true }
+armature-redis = { version = "0.4", optional = true }
 redis = { version = "1.7", features = ["tokio-comp"], optional = true }
-
-# Async channels
-chrono = { version = "0.4", optional = true }
 
 [dev-dependencies]
 cargo-husky = { version = "1.5", default-features = false, features = ["user-hooks"] }
@@ -77,7 +74,7 @@ tokio = { version = "1.53", features = ["rt-multi-thread", "macros", "sync", "ti
 async-trait = "0.1"
 tempfile = "3"
 armature-testkit = { path = "../armature-testkit", features = ["containers"] }
-armature-redis = { version = "0.3" }
+armature-redis = { version = "0.4" }
 redis = { version = "1.7", features = ["tokio-comp"] }
 serde_json = "1.0"
 
@@ -89,7 +86,7 @@ minijinja = ["dep:minijinja"]
 sendgrid = ["reqwest"]
 mailgun = ["reqwest"]
 ses = ["aws-smithy-types", "aws-sdk-sesv2", "aws-config"]
-queue = ["chrono"]
+queue = []
 redis = ["queue", "armature-redis", "dep:redis"]
 all-providers = ["sendgrid", "mailgun", "ses"]
 all-templates = ["handlebars", "tera", "minijinja"]
