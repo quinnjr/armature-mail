@@ -16,15 +16,15 @@ jobs:
     name: test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # `armature-testkit` is `publish = false`, so this crate's dev-dependency on
       # it cannot come from the registry. It is the one sibling that still has to
       # be present on disk; everything else resolves from crates.io.
         with:
           persist-credentials: false
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: quinnjr/armature-testkit
+          repository: armature-framework/armature-testkit
           # Pinned: without a ref this takes whatever the default branch holds
           # at the moment the job starts, which made four repos fail when their
           # workflows ran before testkit's own push had landed.
@@ -39,22 +39,22 @@ jobs:
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
         with:
           toolchain: stable
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - run: cargo test --all-features
 
   msrv:
     name: MSRV 1.100
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # `armature-testkit` is `publish = false`, so this crate's dev-dependency on
       # it cannot come from the registry. It is the one sibling that still has to
       # be present on disk; everything else resolves from crates.io.
         with:
           persist-credentials: false
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: quinnjr/armature-testkit
+          repository: armature-framework/armature-testkit
           # Pinned: without a ref this takes whatever the default branch holds
           # at the moment the job starts, which made four repos fail when their
           # workflows ran before testkit's own push had landed.
@@ -69,7 +69,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
         with:
           toolchain: 1.100.0
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           key: msrv
       # `--all-targets` without `--all-features`: the MSRV claim is about the

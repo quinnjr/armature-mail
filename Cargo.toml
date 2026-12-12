@@ -1,12 +1,12 @@
 [package]
 name = "armature-mail"
-version = "0.5.0"
+version = "0.5.1"
 edition = "2024"
 rust-version = "1.100"
 authors = ["Joseph Quinn <quinn.josephr@proton.me>"]
 license = "Apache-2.0"
-repository = "https://github.com/quinnjr/armature-mail"
-homepage = "https://quinnjr.github.io/armature"
+repository = "https://github.com/armature-framework/armature-mail"
+homepage = "https://armature-framework.github.io/armature"
 description = "Email sending with SMTP, templates, and provider integrations for Armature"
 keywords = ["email", "smtp", "mail", "sendgrid", "ses"]
 categories = ["email", "web-programming"]
@@ -20,7 +20,7 @@ futures-util = { version = "0.3", default-features = false, features = ["std"] }
 # Email
 # `pool` is required for `SmtpConfig::pool_size`, which is wired through
 # lettre's `PoolConfig`.
-lettre = { version = "0.11", default-features = false, features = ["tokio1-rustls-tls", "smtp-transport", "pool", "builder", "hostname"] }
+lettre = { version = "0.11.26", default-features = false, features = ["tokio1-rustls-tls", "smtp-transport", "pool", "builder", "hostname"] }
 
 # Templates
 handlebars = { version = "6.4", optional = true }
