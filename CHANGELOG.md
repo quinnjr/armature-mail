@@ -9,6 +9,8 @@ Earlier changes are recorded in the workspace [`CHANGELOG.md`](../CHANGELOG.md).
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-12
+
 ### Security
 
 - Requires `lettre` 0.11.26, which fixes SMTP command injection, header injection, a path traversal in `FileTransport`, a denial of service, and predictable MIME boundaries on `wasm32-unknown-unknown` (RUSTSEC-2026-0665 through RUSTSEC-2026-0669).
